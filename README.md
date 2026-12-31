@@ -1,11 +1,14 @@
 # Data Professional Survey Breakdown — Power BI Dashboard
 
 <p>
+  <a href="https://app.fabric.microsoft.com/links/GjOjpqMXIp?ctid=19fe7ed7-01ca-4ae6-9cb4-3d75b5264420&pbi_source=linkShare"><img alt="Open the live report in Microsoft Fabric" src="https://img.shields.io/badge/Live%20Report-Fabric-0F6CBD?logo=powerbi&logoColor=white"></a>
   <img alt="Power BI" src="https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black">
   <img alt="Excel" src="https://img.shields.io/badge/Source-Excel-217346?logo=microsoftexcel&logoColor=white">
   <img alt="Respondents" src="https://img.shields.io/badge/Responses-630-2f6fed">
   <img alt="Design" src="https://img.shields.io/badge/Design-Slate%20%26%20Indigo-4F46E5">
 </p>
+
+▶️ **[Open the live interactive report in Microsoft Fabric](https://app.fabric.microsoft.com/links/GjOjpqMXIp?ctid=19fe7ed7-01ca-4ae6-9cb4-3d75b5264420&pbi_source=linkShare)**
 
 An interactive **Power BI dashboard** built from a survey of **630 data professionals** (collected June 10–26, 2022). It explores who responded, how pay varies by job title, which programming languages they prefer, how hard it was to break into data, and how satisfied they are with their salary and work-life balance — presented in a modern light **Slate & Indigo** report design.
 
@@ -21,6 +24,7 @@ The report was redesigned as a single 1920 × 1080 page with a modern light them
 - **Clear visual hierarchy** — four KPI cards on top, charts in the middle and bottom rows, and a right-hand column with satisfaction gauges and a dark **KEY INSIGHT** callout.
 - **Consistent palette** — indigo `#4F46E5`, amber `#F59E0B`, teal `#14B8A6`, rose `#F43F5E`, green `#22C55E` and sky `#0EA5E9`, reused across every visual.
 - **Readable labels** — value labels outside bar ends, percent labels inside donut slices, a bottom-aligned legend, and hidden value axes for a cleaner look.
+- **Published in Microsoft Fabric** — the live report runs in the browser; the canvas background and visual data colours are set explicitly so the Slate & Indigo palette renders the same in Desktop and the Fabric service.
 
 ---
 
@@ -108,7 +112,7 @@ The raw survey workbook was cleaned in Excel and then loaded into Power BI Deskt
 |---|---|---|
 | `Power BI - Final Project.xlsx` | 630 × 28 | Raw survey responses, one sheet (`Data Professional Survey`). Emails are anonymized as `anonymous`. |
 | `Project Data Processed.xlsx` | 630 × 22 | Model-ready table: 7 metadata columns removed, `Average Salary` added. |
-| `Data_Professional_Survey_Breakdown.pbix` | — | Power BI Desktop report — redesigned modern version (one 1920 × 1080 page, one data table). |
+| `Data_Professional_Survey_Breakdown.pbix` | — | Power BI Desktop report — redesigned modern version (one 1920 × 1080 page, one data table), published live in Microsoft Fabric. |
 
 **What changed between raw and processed**
 
@@ -145,9 +149,10 @@ Power-BI/
 
 ## How to Use
 
-1. Open `Data Professional Survey Breakdown/Data_Professional_Survey_Breakdown.pbix` in **Power BI Desktop** (free) to explore the interactive, redesigned report.
-2. Or preview the static dashboard in [`Project.png`](Data%20Professional%20Survey%20Breakdown/Project.png).
-3. The two Excel files let you audit the raw-to-processed transformation independently of Power BI.
+1. ▶️ Open the **live report in Microsoft Fabric** — no install needed: [Data Professional Survey Breakdown](https://app.fabric.microsoft.com/links/GjOjpqMXIp?ctid=19fe7ed7-01ca-4ae6-9cb4-3d75b5264420&pbi_source=linkShare).
+2. Open `Data Professional Survey Breakdown/Data_Professional_Survey_Breakdown.pbix` in **Power BI Desktop** (free) to explore or edit the redesigned report.
+3. Preview the static dashboard in [`Project.png`](Data%20Professional%20Survey%20Breakdown/Project.png).
+4. The two Excel files let you audit the raw-to-processed transformation independently of Power BI.
 
 The `.pbix` report stores its own copy of the processed table, so it can be opened without the Excel files.
 
