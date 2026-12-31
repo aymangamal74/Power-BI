@@ -4,28 +4,44 @@
   <img alt="Power BI" src="https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black">
   <img alt="Excel" src="https://img.shields.io/badge/Source-Excel-217346?logo=microsoftexcel&logoColor=white">
   <img alt="Respondents" src="https://img.shields.io/badge/Responses-630-2f6fed">
+  <img alt="Design" src="https://img.shields.io/badge/Design-Slate%20%26%20Indigo-4F46E5">
 </p>
 
-An interactive **Power BI dashboard** built from a survey of **630 data professionals** (collected June 10–26, 2022). It explores who responded, how pay varies by job title, which programming languages they prefer, how hard it was to break into data, and how satisfied they are with their salary and work-life balance.
+An interactive **Power BI dashboard** built from a survey of **630 data professionals** (collected June 10–26, 2022). It explores who responded, how pay varies by job title, which programming languages they prefer, how hard it was to break into data, and how satisfied they are with their salary and work-life balance — presented in a modern light **Slate & Indigo** report design.
 
 ![Data Professional Survey Breakdown dashboard](Data%20Professional%20Survey%20Breakdown/Project.png)
 
 ---
 
+## Design
+
+The report was redesigned as a single 1920 × 1080 page with a modern light theme:
+
+- **Slate & Indigo light theme** — `#F1F5F9` canvas, white cards with 18 px rounded corners, subtle borders and soft shadows, a dark navy header and an indigo accent line.
+- **Clear visual hierarchy** — four KPI cards on top, charts in the middle and bottom rows, and a right-hand column with satisfaction gauges and a dark **KEY INSIGHT** callout.
+- **Consistent palette** — indigo `#4F46E5`, amber `#F59E0B`, teal `#14B8A6`, rose `#F43F5E`, green `#22C55E` and sky `#0EA5E9`, reused across every visual.
+- **Readable labels** — value labels outside bar ends, percent labels inside donut slices, a bottom-aligned legend, and hidden value axes for a cleaner look.
+
+---
+
 ## Dashboard at a Glance
 
-The report is a single 16:9 page with eight visuals built on implicit aggregations over one table:
+The report is a single 16:9 page over one table:
 
 | Visual | Type | Field(s) | What it shows |
 |---|---|---|---|
-| Count of Survey Takers | Card | Count of `Unique ID` | **630** responses |
-| Average Age of Survey Takers | Card | Average of `Q10 – Current Age` | **29.9** years |
-| Country of survey Takers | Treemap | `Q11 – Country` | United States 261, Other 224, India 73, United Kingdom 40, Canada 32 |
-| Average Salary by Job Title | Bar chart | `Q1 – Role` × Avg `Average Salary` | Pay ranking across seven role groups |
-| Favorite Programming Language | Stacked column chart | `Q5 – Language` × `Q1 – Role` × Count of respondents | Language preference overall and within each role |
-| Difficulty to Break into Data | Donut chart | `Q7 – Difficulty` | How hard respondents found entering the field |
-| Satisfaction with work life balance | Gauge | Avg of `Q6 – Work/Life Balance` (scale 0–10) | **5.74 / 10** |
-| Satisfaction with Salary | Gauge | Avg of `Q6 – Salary` (scale 0–10) | **4.27 / 10** |
+| Survey Respondents | KPI card | Count of `Unique ID` | **630** responses |
+| Average Age | KPI card | Avg `Q10 – Current Age` | **29.87** years |
+| Average Salary | KPI card | Avg `Average Salary` | **53.90** ($K USD) |
+| Switched Careers (Yes) | KPI card | Count of `Unique ID`, filtered to `Q2 = Yes` | **372** respondents (59%) |
+| Respondents by Country | Treemap | `Q11 – Country` | United States 261, Other 224, India 73, United Kingdom 40, Canada 32 |
+| Average Salary by Job Title | Horizontal bar chart | `Q1 – Role` × Avg `Average Salary` | Pay ranking across seven role groups |
+| Difficulty Breaking into Data | Donut chart | `Q7 – Difficulty` | Share of respondents by difficulty (center shows **630**) |
+| Favorite Programming Language | Horizontal bar chart | `Q5 – Language` × Count of `Unique ID` | Python 420, R 101, Other 95, C/C++ 7, JavaScript 6, Java 1 |
+| Respondents by Industry | Horizontal bar chart | `Q4 – Industry` × Count of `Unique ID` | Other 205, Tech 150, Finance 97, Healthcare 84, Education 38, Telecommunication 22, Construction 14, Real Estate 13, Agriculture 7 |
+| Work-Life Balance | Gauge | Avg `Q6 – Work/Life Balance` (0–10 scale) | **5.74 / 10** |
+| Salary Satisfaction | Gauge | Avg `Q6 – Salary` (0–10 scale) | **4.27 / 10** |
+| Key Insight | Callout | Static text | Work-life balance (5.74) beats salary satisfaction (4.27); 59% switched careers into data |
 
 ---
 
@@ -50,6 +66,10 @@ The report is a single 16:9 page with eight visuals built on implicit aggregatio
 ### Favorite programming language
 - **Python** is the favorite of **420 of 630 respondents (66.7%)**, followed by R (101, 16.0%), Other (95, 15.1%), C/C++ (7), JavaScript (6) and Java (1).
 - Python leads in every role group, including Data Analysts (255 Python vs 61 R) and Data Engineers (29 Python vs 2 R).
+
+### Industry
+- **Other (205)** and **Tech (150)** account for more than half of respondents, followed by Finance (97) and Healthcare (84).
+- Smaller groups — Education (38), Telecommunication (22), Construction (14), Real Estate (13) and Agriculture (7) — make up the rest.
 
 ### Breaking into data
 | Response | Respondents | Share |
@@ -88,7 +108,7 @@ The raw survey workbook was cleaned in Excel and then loaded into Power BI Deskt
 |---|---|---|
 | `Power BI - Final Project.xlsx` | 630 × 28 | Raw survey responses, one sheet (`Data Professional Survey`). Emails are anonymized as `anonymous`. |
 | `Project Data Processed.xlsx` | 630 × 22 | Model-ready table: 7 metadata columns removed, `Average Salary` added. |
-| `Data_Professional_Survey_Breakdown.pbix` | — | Power BI Desktop report (one page, one data table, eight visuals). |
+| `Data_Professional_Survey_Breakdown.pbix` | — | Power BI Desktop report — redesigned modern version (one 1920 × 1080 page, one data table). |
 
 **What changed between raw and processed**
 
@@ -115,17 +135,17 @@ The raw survey workbook was cleaned in Excel and then loaded into Power BI Deskt
 ```text
 Power-BI/
 └── Data Professional Survey Breakdown/
-    ├── Data_Professional_Survey_Breakdown.pbix   # Power BI report
+    ├── Data_Professional_Survey_Breakdown.pbix   # Power BI report (modern redesign)
     ├── Power BI - Final Project.xlsx             # Raw survey data (630 × 28)
     ├── Project Data Processed.xlsx               # Cleaned data used by the report (630 × 22)
-    └── Project.png                               # Dashboard screenshot
+    └── Project.png                               # Dashboard preview (1920 × 1080)
 ```
 
 ---
 
 ## How to Use
 
-1. Open `Data Professional Survey Breakdown/Data_Professional_Survey_Breakdown.pbix` in **Power BI Desktop** (free) to explore the interactive report.
+1. Open `Data Professional Survey Breakdown/Data_Professional_Survey_Breakdown.pbix` in **Power BI Desktop** (free) to explore the interactive, redesigned report.
 2. Or preview the static dashboard in [`Project.png`](Data%20Professional%20Survey%20Breakdown/Project.png).
 3. The two Excel files let you audit the raw-to-processed transformation independently of Power BI.
 
@@ -135,9 +155,9 @@ The `.pbix` report stores its own copy of the processed table, so it can be open
 
 ## Tools
 
-- **Microsoft Power BI Desktop** — report design, implicit aggregations, cards, treemap, bar/column/donut charts and gauges
+- **Microsoft Power BI Desktop** — report design, implicit aggregations, KPI cards, treemap, bar/donut charts and gauges
 - **Microsoft Excel** — data cleanup and `Average Salary` derivation
-- **Power BI theme** — built-in Fluent 2 theme
+- **Power BI custom theme** — Slate & Indigo light theme built on the Fluent 2 base theme
 
 ---
 
@@ -146,7 +166,7 @@ The `.pbix` report stores its own copy of the processed table, so it can be open
 - **Salary is approximated:** bracket midpoints understate the open-ended `225k+` group and flatten differences within each bracket. A next iteration could show bracket distributions alongside averages.
 - **Small groups:** Data Architect (3) and Database Developer (5) averages are unstable; consider combining them into "Other" or showing counts on the chart.
 - **Implicit aggregations only:** the report defines no DAX measures. Explicit measures (e.g. `Avg Salary = AVERAGE(...)`, response counts, `% of respondents`) would make the model easier to audit and extend.
-- **Untapped questions:** Q9 (gender), Q12 (education) and Q13 (ethnicity) are loaded but not visualized; Q2 (career switchers) and Q8 (job priorities) are only summarized in this README.
+- **Untapped questions:** Q9 (gender), Q12 (education), Q13 (ethnicity) and Q8 (job priorities) are loaded but not visualized; Q2 (career switchers) is now highlighted as a KPI card and Q4 (industry) is charted.
 - **Model hygiene:** the model relies on auto date/time tables for a single-table import. Turning off auto date/time and renaming verbose columns (e.g. `Q1 – Which Title Best Fits your Current Role?.1`) would make the field list cleaner.
 - **Survey date:** the data is from June 2022 and reflects self-selected respondents; treat it as a snapshot, not a current market benchmark.
 
